@@ -1,0 +1,25 @@
+/* Overrides for running the Webflow CSS without webflow.js */
+.w-checkbox-input--inputType-custom.w--redirected-checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Cpath d='M1 4.5 4.3 8 11 1' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 70%;
+}
+.split-line { will-change: transform; }
+
+/* Main CTA hover: white fill slides up inside the purple buttons too (was light purple) */
+.button-light-bg.is-purple-button { background-color: var(--_primitives---colors--white); }
+.button:not(.is-secondary):hover { background-color: var(--_primitives---colors--purple-darker); }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Footer links grow slightly on hover */
+.footer_link, .footer_legal-link { display: inline-block; transition: transform .3s cubic-bezier(.22,1,.36,1), color .3s; }
+.footer_link:hover, .footer_legal-link:hover { transform: scale(1.1); }
+
+/* Header logo: border goes from 30% to full purple on hover */
+.navbar1_logo-link { transition: border-color .3s ease; }
+.navbar1_logo-link:hover, .navbar1_logo-link:focus-visible { border-color: #c27aff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .footer_link:hover, .footer_legal-link:hover { transform: none; }
+}
