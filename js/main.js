@@ -66,22 +66,32 @@ function init() {
 
     /* ---------- Services: 3 scrubbed panels ---------- */
     const progress = $('.progress_line-white');
-    [['is-one', 'top 80%', [0, 33]], ['is-two', 'top 60%', [33, 66]], ['is-three', 'top 80%', [66, 100]]]
-      .forEach(([k, start, [w0, w1]]) => {
+    // Each panel lives in a tall .sticky_wrapper and pins at 12rem (the divider). Phases, tied to the wrapper:
+    //   1. text approaches the line: words fill grey -> white (finishes as it reaches the line)
+    //   2. pinned at the line, fully white (hold)
+    //   3. at the end of the pin the lines slide out / fade away
+    [['is-one', [0, 33]], ['is-two', [33, 66]], ['is-three', [66, 100]]]
+      .forEach(([k, [w0, w1]]) => {
         const panel = $(`.services_content.${k}`);
         if (!panel) return;
+        const wrap = panel.parentElement;
         const body = $$(`.text-size-xlarge.text-color-gray.${k}`, panel);
         const head = $$(`.heading-style-h5.${k}`, panel);
-        const tl = gsap.timeline({ scrollTrigger: { trigger: panel, start, end: 'bottom 100%', scrub: 0.8 } });
-        // Split the body once into masked lines AND words (splitting twice wiped the words,
-        // which is why the grey -> white fill was missing).
+        const pinTop = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 12;
+        // distance the panel stays pinned, in px (0 for the last, shorter wrapper)
+        const pinLen = () => Math.max(0, wrap.offsetHeight - panel.offsetHeight);
+        const approach = () => innerHeight * 0.85 - pinTop();
+        const total = () => approach() + Math.max(pinLen(), innerHeight * 0.35);
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: wrap, start: 'top 85%', end: () => '+=' + total(), scrub: 0.8, invalidateOnRefresh: true },
+        });
         const split = body.length ? SplitText.create(body, { type: 'lines,words', mask: 'lines', linesClass: 'split-line', wordsClass: 'split-word' }) : { lines: [], words: [] };
-        // word-by-word colour fill, grey -> white
-        if (split.words.length) tl.fromTo(split.words, { color: 'hsl(240 5% 64.9%)' }, { color: '#fff', duration: 0.2, ease: 'none', stagger: 0.8 }, 0);
-        if (progress) tl.fromTo(progress, { width: w0 + '%' }, { width: w1 + '%', duration: 0.2, ease: 'none' }, 0);
-        // lines slide out upward at the end of the panel
+        // timeline length is 100; the fill ends at 55 (about when the text reaches the line), fade starts at 82
+        if (split.words.length) tl.fromTo(split.words, { color: 'hsl(240 5% 64.9%)' }, { color: '#fff', duration: 5, ease: 'none', stagger: { amount: 50 } }, 0);
+        if (progress) tl.fromTo(progress, { width: w0 + '%' }, { width: w1 + '%', duration: 100, ease: 'none', immediateRender: false }, 0);
         const out = [...split.lines, ...lines(head)];
-        if (out.length) tl.fromTo(out, { yPercent: 0 }, { yPercent: -100, duration: 0.61, ease: 'none', stagger: { amount: 0.8 } }, 16.19);
+        if (out.length) tl.fromTo(out, { yPercent: 0 }, { yPercent: -100, duration: 14, ease: 'none', stagger: { amount: 4 } }, 82);
+        tl.to({}, { duration: 0.01 }, 99.99);
       });
 
     /* ---------- Process ---------- */

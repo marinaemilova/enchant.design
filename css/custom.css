@@ -71,10 +71,10 @@ html { scroll-behavior: smooth; }
     linear-gradient(0deg, #0f0922 0%, #0f0922 6%, rgba(15,9,34,.9) 14%, rgba(15,9,34,.7) 26%, rgba(15,9,34,.42) 40%, rgba(15,9,34,.18) 52%, rgba(15,9,34,0) 64%);
 }
 
-/* Pricing buttons: soft lavender (#b87df7) instead of the deep purple */
-.pricing_plan .button,
-.pricing_plan .button:not(.is-secondary):hover { background-color: #b87df7; }
-.pricing_plan .button-purple-bg { background-color: #b87df7; }
+/* Pricing buttons: deep purple by default; on hover the lighter lavender (#b87df7) slides in from the bottom, text stays white */
+.pricing_plan .button .button-light-bg.is-purple-button { background-color: #b87df7; }
+.pricing_plan .button:not(.is-secondary):hover { background-color: var(--_primitives---colors--purple-darker); }
+.pricing_plan .button .text-size-medium { color: #fff !important; }
 
 /* Work cards: border and arrow circle turn a clear purple on hover */
 .case_study_card-front { transition: border-color .35s ease, box-shadow .35s ease; }
