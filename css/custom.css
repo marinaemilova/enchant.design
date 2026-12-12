@@ -112,3 +112,25 @@ section .margin-bottom.margin-xxlarge,
 section .margin-bottom.margin-xhuge { margin-bottom: 3rem; }
 /* Work: the extra bottom padding made the gap before the cards much bigger than elsewhere */
 .section_work .padding-section-large { padding-bottom: 0; }
+
+/* Mobile menu: the overlay wrapper has no height (the panel is absolutely positioned inside it),
+   so its default overflow:hidden clipped the whole panel. Let it show. */
+.w-nav-overlay { overflow: visible; z-index: 1001; }
+@media (max-width: 991px) {
+  .w-nav-overlay [data-nav-menu-open].navbar1_menu {
+    background-color: rgba(15, 9, 34, .55);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--_primitives---colors--transparent-purple-30);
+    border-radius: var(--_ui-styles---radius--medium);
+    margin: .5rem 5% 0;
+    padding: 2rem 1.5rem 2.5rem;
+    min-height: 18rem;
+    left: 0; right: 0; width: auto;
+  }
+  .navbar1_menu-links { display: flex; flex-direction: column; align-items: stretch; }
+  .navbar1_menu-buttons .button { width: 100%; justify-content: center; }
+}
+@media (max-width: 991px) {
+  .w-nav-overlay .navbar1_link:first-child { color: var(--_primitives---colors--white); }
+  .w-nav-overlay [data-nav-menu-open].navbar1_menu { min-height: 24rem; }
+}
