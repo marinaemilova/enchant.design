@@ -23,3 +23,36 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .footer_link:hover, .footer_legal-link:hover { transform: none; }
 }
+
+/* ---- Dec 12 tweaks ---- */
+/* Services: let the background video show through (was 50% black + heavy gradients) */
+.services_background-video-wrapper { background-image: none; }
+.video-overlay.is-services {
+  background-image: linear-gradient(180deg, rgba(15, 9, 34, .55), #0f092200 30%), linear-gradient(0deg, rgba(15, 9, 34, .6), #0f092200 30%);
+}
+
+/* Benefits: keep the texture visible, only soft fades at the very top and bottom */
+.benefits_background-image-wrapper .video-overlay {
+  background-image: linear-gradient(180deg, rgba(15, 9, 34, .7), #0f092200 22%), linear-gradient(0deg, rgba(15, 9, 34, .7), #0f092200 22%), rgba(15, 9, 34, .15);
+}
+
+/* Pricing: "/mo" sits on the baseline right next to the amount */
+.price-heading { display: flex; align-items: baseline; flex-wrap: nowrap; gap: .25rem; }
+.price-heading > span { display: inline; }
+
+/* Pricing subheading: two balanced lines on desktop, no orphan word */
+@media (min-width: 992px) {
+  .section_pricing .text-align-center > .max-width-large { max-width: 56rem; }
+  .section_pricing .subheading-color { text-wrap: balance; }
+}
+
+/* CTA: darker overlay on all four sides so the looping circles are less strong */
+.cta27_background-image-wrapper::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(15, 9, 34, .85), #0f092200 45%),
+    linear-gradient(0deg, rgba(15, 9, 34, .85), #0f092200 45%),
+    linear-gradient(90deg, rgba(15, 9, 34, .85), #0f092200 40%),
+    linear-gradient(270deg, rgba(15, 9, 34, .85), #0f092200 40%),
+    rgba(15, 9, 34, .25);
+}
