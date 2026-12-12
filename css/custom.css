@@ -60,3 +60,13 @@ html { scroll-behavior: smooth; }
     linear-gradient(270deg, rgba(15, 9, 34, .85), #0f092200 40%),
     rgba(15, 9, 34, .25);
 }
+
+/* Benefits (Dec 12, v2): second, independent overlay on the wrapper itself, same colour as the page background.
+   Dark at the top and bottom edges, clear in the middle, so the section edges disappear and the texture stays quiet. */
+.benefits_background-image { opacity: .6; }
+.benefits_background-image-wrapper::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, #0f0922 0%, #0f0922 6%, rgba(15,9,34,.9) 14%, rgba(15,9,34,.7) 26%, rgba(15,9,34,.42) 40%, rgba(15,9,34,.18) 52%, rgba(15,9,34,0) 64%),
+    linear-gradient(0deg, #0f0922 0%, #0f0922 6%, rgba(15,9,34,.9) 14%, rgba(15,9,34,.7) 26%, rgba(15,9,34,.42) 40%, rgba(15,9,34,.18) 52%, rgba(15,9,34,0) 64%);
+}
