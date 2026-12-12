@@ -106,3 +106,9 @@ html { scroll-behavior: smooth; }
   .section_stats .text-align-center > .max-width-large { max-width: 56rem; }
   .section_stats .subheading-color { text-wrap: balance; }
 }
+
+/* Equal heading-to-content gap across sections: 3rem (48px) */
+section .margin-bottom.margin-xxlarge,
+section .margin-bottom.margin-xhuge { margin-bottom: 3rem; }
+/* Work: the extra bottom padding made the gap before the cards much bigger than elsewhere */
+.section_work .padding-section-large { padding-bottom: 0; }
