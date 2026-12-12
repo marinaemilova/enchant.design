@@ -79,11 +79,13 @@
       submit.value = submit.dataset.wait || 'Please wait...';
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-        if (!res.ok) throw new Error(res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || res.status);
         form.style.display = 'none';
         done.style.display = 'block';
         fail.style.display = 'none';
       } catch (err) {
+        console.warn('Contact form:', err.message);
         fail.style.display = 'block';
       } finally {
         submit.value = label;
