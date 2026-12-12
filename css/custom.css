@@ -93,3 +93,16 @@ html { scroll-behavior: smooth; }
     linear-gradient(270deg, rgba(15,9,34,.85), #0f092200 40%),
     rgba(15, 9, 34, .25);
 }
+
+/* Services: solid page-colour fades at the top and bottom so the black video block melts into the neighbouring sections */
+.video-overlay.is-services {
+  background-image:
+    linear-gradient(180deg, #0f0922 0%, #0f0922 4%, rgba(15,9,34,.88) 12%, rgba(15,9,34,.6) 22%, rgba(15,9,34,.3) 34%, rgba(15,9,34,0) 46%),
+    linear-gradient(0deg, #0f0922 0%, #0f0922 4%, rgba(15,9,34,.88) 12%, rgba(15,9,34,.6) 22%, rgba(15,9,34,.3) 34%, rgba(15,9,34,0) 46%);
+}
+
+/* Metrics section subheading: two balanced lines on desktop, no orphan */
+@media (min-width: 992px) {
+  .section_stats .text-align-center > .max-width-large { max-width: 56rem; }
+  .section_stats .subheading-color { text-wrap: balance; }
+}
