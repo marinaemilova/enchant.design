@@ -83,3 +83,13 @@ html { scroll-behavior: smooth; }
   .case-study-card:hover .case_study_card-front { border-color: #c27aff; box-shadow: 0 0 0 1px #c27aff, 0 0 32px rgba(194, 122, 255, .25); }
   .case-study-card:hover .icon-flip-wrapper { border-color: #c27aff; background-color: #8b3ff0; box-shadow: 0 0 20px rgba(194, 122, 255, .5); }
 }
+
+/* CTA: taller, stronger top and bottom fades in the page background colour (#0f0922) */
+.cta27_background-image-wrapper::after {
+  background:
+    linear-gradient(180deg, #0f0922 0%, #0f0922 8%, rgba(15,9,34,.92) 18%, rgba(15,9,34,.75) 30%, rgba(15,9,34,.5) 44%, rgba(15,9,34,.25) 58%, rgba(15,9,34,0) 72%),
+    linear-gradient(0deg, #0f0922 0%, #0f0922 8%, rgba(15,9,34,.92) 18%, rgba(15,9,34,.75) 30%, rgba(15,9,34,.5) 44%, rgba(15,9,34,.25) 58%, rgba(15,9,34,0) 72%),
+    linear-gradient(90deg, rgba(15,9,34,.85), #0f092200 40%),
+    linear-gradient(270deg, rgba(15,9,34,.85), #0f092200 40%),
+    rgba(15, 9, 34, .25);
+}
