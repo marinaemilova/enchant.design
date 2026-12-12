@@ -31,9 +31,13 @@ html { scroll-behavior: smooth; }
   background-image: linear-gradient(180deg, rgba(15, 9, 34, .55), #0f092200 30%), linear-gradient(0deg, rgba(15, 9, 34, .6), #0f092200 30%);
 }
 
-/* Benefits: keep the texture visible, only soft fades at the very top and bottom */
+/* Benefits: texture kept subtle, and long eased fades into the site background (#0f0922)
+   at the top and bottom so the edges to the Work and Logo sections disappear */
 .benefits_background-image-wrapper .video-overlay {
-  background-image: linear-gradient(180deg, rgba(15, 9, 34, .7), #0f092200 22%), linear-gradient(0deg, rgba(15, 9, 34, .7), #0f092200 22%), rgba(15, 9, 34, .15);
+  background-image:
+    linear-gradient(180deg, #0f0922 0%, rgba(15,9,34,.96) 6%, rgba(15,9,34,.85) 14%, rgba(15,9,34,.65) 24%, rgba(15,9,34,.4) 36%, rgba(15,9,34,.18) 48%, #0f092200 62%),
+    linear-gradient(0deg, #0f0922 0%, rgba(15,9,34,.96) 6%, rgba(15,9,34,.85) 14%, rgba(15,9,34,.65) 24%, rgba(15,9,34,.4) 36%, rgba(15,9,34,.18) 48%, #0f092200 62%),
+    rgba(15, 9, 34, .5);
 }
 
 /* Pricing: "/mo" sits on the baseline right next to the amount */
