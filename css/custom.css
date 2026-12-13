@@ -156,3 +156,6 @@ section .margin-bottom.margin-xhuge { margin-bottom: 4rem; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 900px; z-index: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(15,9,34,0) 0%, rgba(15,9,34,.35) 35%, rgba(15,9,34,.75) 70%, #0f0922 100%);
 }
+
+/* height attrs are only for aspect-ratio hints; never force the box height */
+:where(img[height]){height:auto}
