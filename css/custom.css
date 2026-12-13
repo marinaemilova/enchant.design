@@ -148,3 +148,11 @@ section .margin-bottom.margin-xhuge { margin-bottom: 4rem; }
   .section_proccess .text-align-center > .max-width-large { max-width: 56rem; }
   .section_proccess .subheading-color { text-wrap: balance; }
 }
+
+/* Services: one bottom overlay, page colour (#0f0922), 0% at its top to 100% at the very bottom edge of the section.
+   Sits above the video, below the text, and runs 1px past the edge so no video pixel can show at the seam. */
+.services_background-video-wrapper { isolation: isolate; overflow: hidden; }
+.section_services::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 900px; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(15,9,34,0) 0%, rgba(15,9,34,.35) 35%, rgba(15,9,34,.75) 70%, #0f0922 100%);
+}
