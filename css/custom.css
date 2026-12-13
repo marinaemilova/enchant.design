@@ -107,9 +107,9 @@ html { scroll-behavior: smooth; }
   .section_stats .subheading-color { text-wrap: balance; }
 }
 
-/* Equal heading-to-content gap across sections: 3rem (48px) */
+/* Equal heading-to-content gap across sections: 4rem (64px) */
 section .margin-bottom.margin-xxlarge,
-section .margin-bottom.margin-xhuge { margin-bottom: 3rem; }
+section .margin-bottom.margin-xhuge { margin-bottom: 4rem; }
 /* Work: the extra bottom padding made the gap before the cards much bigger than elsewhere */
 .section_work .padding-section-large { padding-bottom: 0; }
 
@@ -133,4 +133,18 @@ section .margin-bottom.margin-xhuge { margin-bottom: 3rem; }
 @media (max-width: 991px) {
   .w-nav-overlay .navbar1_link:first-child { color: var(--_primitives---colors--white); }
   .w-nav-overlay [data-nav-menu-open].navbar1_menu { min-height: 24rem; }
+}
+
+/* Services: the video block is ~4300px tall, so use fixed-length fades (px, not %) in the page colour at both ends */
+.video-overlay.is-services {
+  background-image:
+    linear-gradient(180deg, #0f0922 0, #0f0922 40px, rgba(15,9,34,.9) 140px, rgba(15,9,34,.65) 280px, rgba(15,9,34,.35) 440px, rgba(15,9,34,.12) 600px, rgba(15,9,34,0) 760px),
+    linear-gradient(0deg, #0f0922 0, #0f0922 40px, rgba(15,9,34,.9) 140px, rgba(15,9,34,.65) 280px, rgba(15,9,34,.35) 440px, rgba(15,9,34,.12) 600px, rgba(15,9,34,0) 760px);
+}
+.services_background-video-wrapper { background-image: none; }
+
+/* Process subheading: two balanced lines on desktop, no orphan */
+@media (min-width: 992px) {
+  .section_proccess .text-align-center > .max-width-large { max-width: 56rem; }
+  .section_proccess .subheading-color { text-wrap: balance; }
 }
