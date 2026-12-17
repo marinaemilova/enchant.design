@@ -49,4 +49,24 @@
   }
   place();
   if ('ResizeObserver' in window) new ResizeObserver(place).observe(stage); else window.addEventListener('resize', place);
+
+  /* ---- family of pages: the screenshots travel only while the page scrolls, like a scrubbed video ---- */
+  var wrap = document.querySelector('.vinr-duo__reel'), track = wrap && wrap.querySelector('.vinr-reel__track');
+  if (wrap && track && !reduce) {
+    var SPEED = 0.55, offset = 0, half = 0, last = window.pageYOffset, active = false, raf = 0;
+    var measure = function () { half = track.scrollHeight / 2; };
+    var render = function () { raf = 0; track.style.transform = 'translate3d(0,' + (-offset).toFixed(1) + 'px,0)'; };
+    var onScroll = function () {
+      var y = window.pageYOffset, d = y - last; last = y;
+      if (!active || !half) return;
+      offset = (((offset + d * SPEED) % half) + half) % half;
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+    measure();
+    window.addEventListener('load', measure);
+    window.addEventListener('resize', measure);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { active = es[0].isIntersecting; last = window.pageYOffset; }, { rootMargin: '20% 0px' }).observe(wrap); else active = true;
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 })();
