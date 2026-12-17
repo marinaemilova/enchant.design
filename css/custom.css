@@ -251,3 +251,4 @@ body.vinr-light .section_cta27 .subheading-color{color:#fff}
 body.vinr-light .section_cta27 .button.is-secondary{color:#fff;border-color:#c27aff4d}
 body.vinr-light .section_cta27 .button.is-secondary .button-light-bg{background-color:#fff}
 body.vinr-light .footer_component .divider-horizontal{background-color:#c27aff4d}
+.vinr-logo-loop{aspect-ratio:16/9;object-fit:cover;background:#062521;width:100%;height:auto}
