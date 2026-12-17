@@ -41,7 +41,9 @@ function init() {
     // y: 0 clears the CSS translate(0, 100%) so yPercent alone drives the slide
     const tl = gsap.timeline({ paused: true })
       .fromTo(bg, { y: 0, yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: E[8] }, 0);
-    if (txt) tl.fromTo(txt, { color: '#fff' }, { color: primary ? purple : '#000', duration: 0.4, ease: E[8] }, 0);
+    // White Vinr page: outline buttons are dark with a dark slide-in, so the text flips dark -> white
+    const light = document.body.classList.contains('vinr-light') && !primary;
+    if (txt) tl.fromTo(txt, { color: light ? '#0f0f0f' : '#fff' }, { color: light ? '#fff' : (primary ? purple : '#000'), duration: 0.4, ease: E[8] }, 0);
     btn.addEventListener('mouseenter', () => tl.restart());
     btn.addEventListener('mouseleave', () => tl.reverse());
   });
