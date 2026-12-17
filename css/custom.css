@@ -254,3 +254,4 @@ body.vinr-light .footer_component .divider-horizontal{background-color:#c27aff4d
 .vinr-logo-loop{aspect-ratio:8/7;object-fit:cover;background:#062521;width:100%;height:auto}
 body.vinr-light .text-style-link{color:#0f0f0f}
 body.vinr-light .text-style-link:hover{color:#6214d9}
+.vinr-shot--wall{aspect-ratio:8/5;object-fit:cover;width:100%;height:auto;background:#0F0F0F}
