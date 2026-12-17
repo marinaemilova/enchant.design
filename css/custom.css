@@ -205,3 +205,5 @@ section .margin-bottom.margin-xhuge { margin-bottom: 4rem; }
 .vinr-reel__bar i{width:.4rem;height:.4rem;border-radius:50%;background:#9a9a9e}
 .vinr-reel__win img{display:block;width:100%;height:auto}
 @media (max-width:767px){.vinr-duo{grid-template-columns:1fr;height:auto}.vinr-duo__phone{aspect-ratio:4/5}.vinr-duo__reel{height:32rem}}
+.vinr-shot--print-big{aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
+.vinr-shot--print{aspect-ratio:6/5;object-fit:cover}
