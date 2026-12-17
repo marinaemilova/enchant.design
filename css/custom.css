@@ -219,7 +219,7 @@ body.vinr-light{
 }
 body.vinr-light .heading-style-h1,body.vinr-light .heading-style-h2,body.vinr-light .heading-style-h4,body.vinr-light .heading-style-h5,body.vinr-light .heading-style-h6,
 body.vinr-light .vinr-h3,body.vinr-light .text-color-white{color:#0f0f0f}
-body.vinr-light .heading-highlight-h1,body.vinr-light .heading-highlight-h2{color:#6214d9}
+body.vinr-light .section_portfolio-header .heading-highlight-h1{color:#6214d9}
 body.vinr-light .text-color-gray,body.vinr-light .subheading-color,body.vinr-light .vinr-p,body.vinr-light .vinr-list,body.vinr-light .vinr-chips li{color:#55555f}
 body.vinr-light .vinr-chips li{border-color:rgba(15,15,15,.18)}
 body.vinr-light .tag-wrapper{color:#0f0f0f;border-color:rgba(15,15,15,.22)}
@@ -237,22 +237,15 @@ body.vinr-light .menu-icon1_line-top,body.vinr-light .menu-icon1_line-middle,bod
   body.vinr-light .w-nav-overlay [data-nav-menu-open].navbar1_menu{background-color:rgba(255,255,255,.92);border-color:rgba(15,15,15,.12);box-shadow:0 12px 40px rgba(15,15,15,.12)}
   body.vinr-light .w-nav-overlay .navbar1_link:first-child{color:#0f0f0f}
 }
-/* CTA: keep the glass video, fade it into white */
-body.vinr-light .cta27_background-image-wrapper::after{
-  background:
-    linear-gradient(180deg,#fff 0%,#fff 8%,rgba(255,255,255,.92) 18%,rgba(255,255,255,.75) 30%,rgba(255,255,255,.5) 44%,rgba(255,255,255,.25) 58%,rgba(255,255,255,0) 72%),
-    linear-gradient(0deg,#fff 0%,#fff 8%,rgba(255,255,255,.92) 18%,rgba(255,255,255,.75) 30%,rgba(255,255,255,.5) 44%,rgba(255,255,255,.25) 58%,rgba(255,255,255,0) 72%),
-    linear-gradient(90deg,rgba(255,255,255,.85),#fff0 40%),linear-gradient(270deg,rgba(255,255,255,.85),#fff0 40%),
-    rgba(255,255,255,.35);
-}
-body.vinr-light .section_cta27 .video-overlay{background-image:none;background:rgba(255,255,255,.2)}
-body.vinr-light .section_cta27 .button.is-secondary{color:#0f0f0f;border-color:rgba(15,15,15,.28)}
-body.vinr-light .section_cta27 .button.is-secondary .button-light-bg{background-color:#0f0f0f}
-/* footer */
-body.vinr-light .footer_link{color:#55555f}
-body.vinr-light .footer_link:hover{color:#0f0f0f}
-body.vinr-light .footer_legal-link{color:#55555f}
-body.vinr-light .footer-logo:not(.is-design){filter:brightness(0)}
 body.vinr-light .navbar1_menu.is-page-height-tablet{background-color:rgba(255,255,255,.82);border-color:rgba(15,15,15,.12)}
-body.vinr-light .cta27_background-video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
-body.vinr-light .footer-logo.is-design{opacity:.9}
+/* Vinr page: CTA and footer stay in the dark theme (same as the other pages) */
+body.vinr-light .section_cta27,body.vinr-light .footer_component{
+  --color-scheme-1--background:#0f0922;--color-scheme-1--headings:#fff;--color-scheme-1--subheadings:#fff;
+  --color-scheme-1--border:#c27aff4d;--color-scheme-1--foreground:#f2eaff;
+  background:#0f0922;color:#fff;
+}
+body.vinr-light .section_cta27 .heading-style-h1,body.vinr-light .section_cta27 .text-color-white{color:#fff}
+body.vinr-light .section_cta27 .subheading-color{color:#fff}
+body.vinr-light .section_cta27 .button.is-secondary{color:#fff;border-color:#c27aff4d}
+body.vinr-light .section_cta27 .button.is-secondary .button-light-bg{background-color:#fff}
+body.vinr-light .footer_component .divider-horizontal{background-color:#c27aff4d}
