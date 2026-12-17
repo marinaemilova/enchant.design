@@ -190,3 +190,4 @@ section .margin-bottom.margin-xhuge { margin-bottom: 4rem; }
 .vinr-gal .portfolio5-content1_component{margin-bottom:0}
 .vinr-gal .portfolio-gallery_component{margin-top:0}
 @media (max-width:767px){.vinr-gal .portfolio-gallery_row{grid-template-columns:1fr}}
+.vinr-shot--wide{aspect-ratio:auto;object-fit:contain}
