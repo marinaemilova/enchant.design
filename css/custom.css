@@ -174,3 +174,19 @@ section .margin-bottom.margin-xhuge { margin-bottom: 4rem; }
 @media (max-width:767px){.vinr-sw{grid-template-columns:repeat(2,1fr)}}
 .case-study-card[href="/vinr-project"] .case_study_card-image{object-position:58% center}
 .vinr-list{font-size:1.25rem;line-height:1.5}
+/* Vinr hero reel + gallery */
+.portfolio-header_image-wrapper.vinr-hero{height:auto}
+.vinr-hero__stage{position:relative;overflow:hidden;border-radius:var(--_ui-styles---radius--large);aspect-ratio:2000/1183;background:#2a1a08}
+.vinr-hero__img{display:block;width:100%;height:100%;object-fit:cover}
+.vinr-hero__video{position:absolute;left:0;top:0;width:1440px;height:1220px;max-width:none;transform-origin:0 0;opacity:0;pointer-events:none;object-fit:cover}
+.vinr-hero__video.is-mapped{opacity:1}
+.vinr-hero__toggle{position:absolute;right:1rem;bottom:1rem;width:2.5rem;height:2.5rem;border-radius:999px;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(15,9,34,.55);color:#fff;backdrop-filter:blur(6px)}
+.vinr-hero__toggle:hover,.vinr-hero__toggle:focus-visible{background:rgba(15,9,34,.85)}
+.vinr-hero__toggle svg{fill:currentColor;grid-area:1/1}
+.vinr-hero__toggle .i-play{display:none}
+.vinr-hero__toggle[aria-pressed="true"] .i-play{display:block}
+.vinr-hero__toggle[aria-pressed="true"] .i-pause{display:none}
+.vinr-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--_ui-styles---radius--large)}
+.vinr-gal .portfolio5-content1_component{margin-bottom:0}
+.vinr-gal .portfolio-gallery_component{margin-top:0}
+@media (max-width:767px){.vinr-gal .portfolio-gallery_row{grid-template-columns:1fr}}
