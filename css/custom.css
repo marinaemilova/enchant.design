@@ -230,7 +230,9 @@ body.vinr-light .navbar1_logo{filter:brightness(0)}
 body.vinr-light .navbar1_link{color:#55555f}
 body.vinr-light .navbar1_link:hover,body.vinr-light .navbar1_link.w--current{color:#0f0f0f}
 body.vinr-light .navbar1_menu-buttons .button.is-secondary{color:#0f0f0f;border-color:rgba(15,15,15,.28);background-color:rgba(255,255,255,.82)}
-body.vinr-light .navbar1_menu-buttons .button.is-secondary .button-light-bg{background-color:#0f0f0f}
+body.vinr-light .navbar1_menu-buttons .button.is-secondary .button-light-bg{background-color:#6214d9}
+body.vinr-light .navbar1_menu-buttons .button.is-secondary{transition:border-color .3s ease;isolation:isolate}
+body.vinr-light .navbar1_menu-buttons .button.is-secondary:hover{border-color:#6214d9}
 body.vinr-light .menu-icon1_line-top,body.vinr-light .menu-icon1_line-middle,body.vinr-light .menu-icon1_line-bottom{background-color:#0f0f0f}
 @media (max-width:991px){
   body.vinr-light .navbar1_menu-button{background-color:rgba(255,255,255,.82);border:1px solid rgba(15,15,15,.12);border-radius:12px}
