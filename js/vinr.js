@@ -50,23 +50,31 @@
   place();
   if ('ResizeObserver' in window) new ResizeObserver(place).observe(stage); else window.addEventListener('resize', place);
 
-  /* ---- family of pages: the screenshots travel only while the page scrolls, like a scrubbed video ---- */
+  /* ---- family of pages: the screenshots drift upward on their own, like a looping video; scrolling adds a speed boost ---- */
   var wrap = document.querySelector('.vinr-duo__reel'), track = wrap && wrap.querySelector('.vinr-reel__track');
-  if (wrap && track && !reduce) {
-    var SPEED = 0.55, offset = 0, half = 0, last = window.pageYOffset, active = false, raf = 0;
+  if (wrap && track) {
+    var BASE = reduce ? 14 : 48;          /* px per second on its own; slower for reduced motion */
+    var BOOST = reduce ? 0 : 0.6;         /* extra px of travel per px the page scrolls */
+    var offset = 0, half = 0, last = window.pageYOffset, lastT = 0, active = true, running = false;
     var measure = function () { half = track.scrollHeight / 2; };
-    var render = function () { raf = 0; track.style.transform = 'translate3d(0,' + (-offset).toFixed(1) + 'px,0)'; };
-    var onScroll = function () {
+    var tick = function (t) {
+      if (!active || document.hidden) { running = false; return; }
+      var dt = lastT ? Math.min((t - lastT) / 1000, 0.1) : 0; lastT = t;
       var y = window.pageYOffset, d = y - last; last = y;
-      if (!active || !half) return;
-      offset = (((offset + d * SPEED) % half) + half) % half;
-      if (!raf) raf = requestAnimationFrame(render);
+      if (half) {
+        offset = (((offset + BASE * dt + d * BOOST) % half) + half) % half;
+        track.style.transform = 'translate3d(0,' + (-offset).toFixed(1) + 'px,0)';
+      }
+      requestAnimationFrame(tick);
     };
+    var start = function () { if (running) return; running = true; lastT = 0; last = window.pageYOffset; requestAnimationFrame(tick); };
     measure();
     window.addEventListener('load', measure);
     window.addEventListener('resize', measure);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && active) start(); });
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { active = es[0].isIntersecting; last = window.pageYOffset; }, { rootMargin: '20% 0px' }).observe(wrap); else active = true;
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { active = es[0].isIntersecting; if (active) start(); }, { rootMargin: '10% 0px' }).observe(wrap);
+    } else start();
   }
 })();
