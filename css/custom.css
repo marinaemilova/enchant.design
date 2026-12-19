@@ -258,8 +258,8 @@ body.vinr-light .text-style-link:hover{color:#6214d9}
 /* Vinr page: very subtle divider lines in the details list */
 body.vinr-light .portfolio5-content1_metatag-list{border-top-color:rgba(15,15,15,.09)}
 body.vinr-light .portfolio-content1_metatag-item{border-bottom-color:rgba(15,15,15,.09)}
-/* Vinr page: heading left, text right, two equal columns, text starts at the page centre */
+/* Vinr page: heading left, text right, two equal columns, text starts where the second image of a two-image row starts */
 @media (min-width:992px){
-body.vinr-light .portfolio5-content1_content-wrapper{grid-template-columns:1fr 1fr;grid-column-gap:0;grid-row-gap:0}
+body.vinr-light .portfolio5-content1_content-wrapper{grid-template-columns:1fr 1fr;grid-column-gap:2rem;grid-row-gap:0}
 body.vinr-light .portfolio5-content1_content-right{text-align:left}
 }
