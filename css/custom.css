@@ -258,3 +258,8 @@ body.vinr-light .text-style-link:hover{color:#6214d9}
 /* Vinr page: very subtle divider lines in the details list */
 body.vinr-light .portfolio5-content1_metatag-list{border-top-color:rgba(15,15,15,.09)}
 body.vinr-light .portfolio-content1_metatag-item{border-bottom-color:rgba(15,15,15,.09)}
+/* Vinr page: one heading per section, left aligned, with the text stacked under it */
+body.vinr-light .portfolio5-content1_content-wrapper{grid-template-columns:1fr;grid-row-gap:1.5rem}
+body.vinr-light .portfolio5-content1_content-right{text-align:left}
+body.vinr-light .portfolio5-content1_content-right .vinr-p{max-width:46rem}
+body.vinr-light .portfolio5-content1_content-right .vinr-p:last-child{margin-bottom:0}
