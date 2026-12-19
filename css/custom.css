@@ -263,3 +263,9 @@ body.vinr-light .portfolio-content1_metatag-item{border-bottom-color:rgba(15,15,
 body.vinr-light .portfolio5-content1_content-wrapper{grid-template-columns:1fr 1fr;grid-column-gap:2rem;grid-row-gap:0}
 body.vinr-light .portfolio5-content1_content-right{text-align:left}
 }
+/* Vinr About: heading and paragraphs left, details table right */
+body.vinr-light .vinr-about-left .heading-style-h2{margin-bottom:2rem}
+body.vinr-light .vinr-about-left .vinr-p{max-width:30rem}
+body.vinr-light .vinr-about-left .vinr-p:last-child{margin-bottom:0}
+body.vinr-light .portfolio5-content1_content-right .portfolio5-content1_metatag-list{margin-top:0}
+@media (max-width:991px){body.vinr-light .vinr-about-left{margin-bottom:2rem}}
