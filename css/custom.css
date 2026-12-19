@@ -265,3 +265,6 @@ body.vinr-light .portfolio5-content1_content-right{text-align:left}
 }
 /* Vinr About: heading left, text then details table right */
 body.vinr-light .portfolio5-content1_content-right .portfolio5-content1_metatag-list{margin-top:2.5rem}
+/* Vinr: role list, bold labels; no closing line under View Website */
+body.vinr-light .vinr-list strong{color:#0f0f0f;font-weight:600}
+body.vinr-light .portfolio-content1_metatag-item.is-website{border-bottom:0}
