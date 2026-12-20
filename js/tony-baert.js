@@ -190,7 +190,7 @@
     var slices = qa('.sl');
 
     gsap.set(nav, { opacity: 0 });
-    gsap.set(photo, { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08, transformOrigin: '50% 0%' });
+    gsap.set(photo, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08, transformOrigin: '50% 100%' });
     gsap.set(slices, { opacity: 0, y: 60 });
     gsap.set([tag, cta], { opacity: 0, y: 30 });
     gsap.set(cover, { opacity: 1 });
@@ -218,8 +218,8 @@
     tl.addLabel('ill');
     tl.to(trk, { y: -500, duration: 1.7, ease: MOVE }, 'ill');
     tl.to(navbg, { opacity: 1, duration: 0.6 }, 'ill+=0.9');
-    tl.to(photo, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 2.6, ease: 'power2.inOut' }, 'ill+=1.4');
-    tl.to(line, { opacity: 0.1, duration: 1.8, ease: 'power2.inOut' }, 'ill+=2.2');
+    tl.to(photo, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 3.2, ease: 'power3.out' }, 'ill+=1.2');
+    tl.to(line, { opacity: 0.1, duration: 2.2, ease: 'power2.out' }, 'ill+=2.0');
     tl.to({}, { duration: HOLD + 0.4 });
 
     // 3. the remaining sections: scroll to each, reveal it as it comes in, hold
@@ -242,7 +242,7 @@
     tl.set(trk, { y: 0 });
     tl.set(navbg, { opacity: 0 });
     tl.set(nav, { opacity: 0 });
-    tl.set(photo, { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
+    tl.set(photo, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 });
     tl.set(line, { opacity: 1 });
     tl.set(slices, { opacity: 0, y: 60 });
     tl.set([tag, cta], { opacity: 0, y: 30 });
