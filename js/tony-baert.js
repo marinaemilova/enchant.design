@@ -273,11 +273,11 @@
   var py = { b: 0, c: 0 };
   function setY(el, key) { return function () { el.style.setProperty('--y', py[key] + 'cqw'); }; }
   var tlA = gsap.timeline({ repeat: -1, paused: true });
-  tlA.to({}, { duration: 1.2 });
-  tlA.to(py, { b: FULL, duration: 3.4, ease: 'power3.out', onUpdate: setY(b, 'b') });
-  tlA.to({}, { duration: 1.6 });
-  tlA.to(py, { c: FULL, duration: 3.4, ease: 'power3.out', onUpdate: setY(c, 'c') });
-  tlA.to({}, { duration: 1.0 });
+  tlA.to({}, { duration: 0.5 });
+  tlA.to(py, { b: FULL, duration: 1.7, ease: 'power3.out', onUpdate: setY(b, 'b') });
+  tlA.to({}, { duration: 0.7 });
+  tlA.to(py, { c: FULL, duration: 1.7, ease: 'power3.out', onUpdate: setY(c, 'c') });
+  tlA.to({}, { duration: 0.4 });
   tlA.add(function () { py.b = 0; py.c = 0; b.style.setProperty('--y', '0cqw'); c.style.setProperty('--y', '0cqw'); });
 
   // right: photo sets
