@@ -290,11 +290,11 @@
     imgs.forEach(function (im, i) {
       var d = DIR[im.getAttribute('data-from')];
       tlB.fromTo(im, { xPercent: d[0], yPercent: d[1], opacity: 0, scale: 0.94 },
-        { xPercent: 0, yPercent: 0, opacity: 1, scale: 1, duration: 1.8, ease: 'power4.out' }, '>' + (i === 0 ? '' : '-1.2'));
+        { xPercent: 0, yPercent: 0, opacity: 1, scale: 1, duration: 1.2, ease: 'power4.out' }, i === 0 ? '>' : '<');
     });
-    tlB.to({}, { duration: 2.2 });
-    tlB.to(imgs, { opacity: 0, duration: 1.0, ease: 'power2.out' });
-    tlB.to({}, { duration: 0.2 });
+    tlB.to({}, { duration: 1.3 });
+    tlB.to(imgs, { opacity: 0, duration: 0.5, ease: 'power2.out' });
+    tlB.to({}, { duration: 0.1 });
   });
   window.__txA = tlA; window.__txB = tlB;
 
