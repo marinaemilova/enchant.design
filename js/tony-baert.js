@@ -259,3 +259,50 @@
   var done = false, go = function () { if (!done) { done = true; build(); } };
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); setTimeout(go, 2500); } else go();
 })();
+
+/* Textures + photos row. Left: two textures painted over each other from top to bottom with a torn
+   edge. Right: three sets of photos fly in from the sides, hold, fade out, next set. */
+(function () {
+  var txp = document.getElementById('txp'), rip = document.getElementById('rip');
+  if (!txp || !rip || !window.gsap) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // left: painted wipe, texture 2 over 1, then texture 1 back over 2
+  var b = document.getElementById('txb'), c = document.getElementById('txc');
+  var FULL = 176; // cqw, panel height 165.6 plus the torn edge
+  var py = { b: 0, c: 0 };
+  function setY(el, key) { return function () { el.style.setProperty('--y', py[key] + 'cqw'); }; }
+  var tlA = gsap.timeline({ repeat: -1, paused: true });
+  tlA.to({}, { duration: 1.2 });
+  tlA.to(py, { b: FULL, duration: 3.2, ease: 'power2.inOut', onUpdate: setY(b, 'b') });
+  tlA.to({}, { duration: 1.6 });
+  tlA.to(py, { c: FULL, duration: 3.2, ease: 'power2.inOut', onUpdate: setY(c, 'c') });
+  tlA.to({}, { duration: 1.0 });
+  tlA.add(function () { py.b = 0; py.c = 0; b.style.setProperty('--y', '0cqw'); c.style.setProperty('--y', '0cqw'); });
+
+  // right: photo sets
+  var DIR = { l: [-150, 0], r: [150, 0], t: [0, -150], b: [0, 150] };
+  var sets = ['a', 'b', 'c'].map(function (k) { return gsap.utils.toArray(rip.querySelectorAll('.ri[data-set="' + k + '"]')); });
+  gsap.set(rip.querySelectorAll('.ri'), { opacity: 0 });
+  var tlB = gsap.timeline({ repeat: -1, paused: true });
+  sets.forEach(function (imgs) {
+    tlB.addLabel('s' + tlB.duration());
+    imgs.forEach(function (im, i) {
+      var d = DIR[im.getAttribute('data-from')];
+      tlB.fromTo(im, { xPercent: d[0], yPercent: d[1], opacity: 0, scale: 0.94 },
+        { xPercent: 0, yPercent: 0, opacity: 1, scale: 1, duration: 1.5, ease: 'power3.out' }, '>' + (i === 0 ? '' : '-1.2'));
+    });
+    tlB.to({}, { duration: 2.2 });
+    tlB.to(imgs, { opacity: 0, duration: 0.9, ease: 'power1.inOut' });
+    tlB.to({}, { duration: 0.2 });
+  });
+  window.__txA = tlA; window.__txB = tlB;
+
+  [[txp, tlA], [rip, tlB]].forEach(function (p) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) p[1].play(); else p[1].pause(); });
+      }, { threshold: 0.2 }).observe(p[0]);
+    } else p[1].play();
+  });
+})();
