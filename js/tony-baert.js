@@ -1,6 +1,20 @@
 /* Tony Baert page: the hero screen plays a live, looping mock of the Tony Baert homepage.
    Everything else on the page is static. */
 (function () {
+  // pinned horizontal gallery: vertical scroll slides the section visuals right to left
+  (function () {
+    var gal = document.getElementById('gal'), track = document.getElementById('gal-track');
+    if (!gal || !window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    var mm = gsap.matchMedia();
+    mm.add('(min-width: 992px) and (prefers-reduced-motion: no-preference)', function () {
+      var dist = function () { return track.scrollWidth - window.innerWidth; };
+      gsap.to(track, {
+        x: function () { return -dist(); }, ease: 'none',
+        scrollTrigger: { trigger: gal, start: 'top top', end: function () { return '+=' + dist() * 1.1; }, pin: '.gal-pin', scrub: 1.2, invalidateOnRefresh: true }
+      });
+    });
+  })();
   var screen = document.getElementById('screen');
   var vp = document.getElementById('vp');
   var mini = document.getElementById('mini');

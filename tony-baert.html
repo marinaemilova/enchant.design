@@ -23,6 +23,13 @@ body{margin:0;background:#fff;color:#0f0f0f;font-family:"neue-haas-grotesk-displ
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .block{padding:0 0 5rem}
 .foot{padding:3rem 0 4rem;color:#8a8a93;font-size:.9rem;text-align:center}
+.gal{position:relative;background:#2a0a0a;color:#fff;margin:5rem calc(50% - 50vw);width:100vw}
+.gal-pin{height:100vh;display:flex;align-items:center;overflow:hidden}
+.gal-track{display:flex;gap:2.2vw;padding:0 14vw;will-change:transform}
+.gal-slide{flex:0 0 72vw;aspect-ratio:16/9;border-radius:1.2vw;overflow:hidden;background:#fffaf4;position:relative}
+.gal-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-slide .ph{height:100%;border:0;border-radius:0;background:#efe6da;color:#8a6a5a;text-align:center;line-height:1.6}
+@media(max-width:991px),(prefers-reduced-motion:reduce){.gal{margin:3rem calc(50% - 50vw)}.gal-pin{height:auto;padding:2rem 0;overflow:visible}.gal-track{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 7vw;gap:4vw;-webkit-overflow-scrolling:touch}.gal-slide{flex-basis:86vw;scroll-snap-align:center;border-radius:12px}}
 @media(max-width:991px){.wrap{padding:0 20px}.row{grid-template-columns:1fr;row-gap:1.5rem;padding:3rem 0}.row h2{font-size:2.5rem}.grid2{grid-template-columns:1fr}.hero{padding:5rem 0 3rem}.lead{font-size:1.2rem}}
 .screen{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:2000/1183}
 .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:0;height:0;overflow:hidden;border-radius:6px;background:#fffaf4}
@@ -76,6 +83,7 @@ body{margin:0;background:#fff;color:#0f0f0f;font-family:"neue-haas-grotesk-displ
 
 <section class="row"><h2>My Role &amp; Contribution</h2><div class="r"><p class="lead">I was responsible for designing a modern, informative and user-friendly website that reflects the brand's heritage while presenting its services in a contemporary way.</p><p class="lead">A key focus was showcasing the physical showroom in Hamme as the heart of the customer experience — a place where visitors can explore materials, textures, finishes and interior solutions in person.</p><p class="lead">The main objective of the new website was to turn online visitors into showroom visitors by making the space more appealing, communicating its value and encouraging potential customers to book an appointment.</p><p class="lead">The result is a digital experience designed to connect the brand's long-standing craftsmanship with a more modern customer journey.</p></div></section>
 <div class="block"><div class="ph" style="aspect-ratio:16/9"><span>Full width visual</span></div></div>
+<section class="gal" id="gal" aria-label="More sections from the website"><div class="gal-pin"><div class="gal-track" id="gal-track"><div class="gal-slide"><div class="ph"><span>Slide 1<br>Figma 1:1632<br>image goes here</span></div></div><div class="gal-slide"><div class="ph"><span>Slide 2<br>Figma 1:4528<br>image goes here</span></div></div><div class="gal-slide"><div class="ph"><span>Slide 3<br>Figma 1:4495<br>image goes here</span></div></div><div class="gal-slide"><div class="ph"><span>Slide 4<br>Figma 1:2231<br>image goes here</span></div></div></div></div></section>
 <section class="row"><h2>Section title</h2><div class="r"><p class="lead">Placeholder text. Replace with the project copy once the content is ready.</p><p class="lead">Placeholder text. Replace with the project copy once the content is ready.</p></div></section>
 <div class="block grid2"><div class="ph" style="aspect-ratio:8/7"><span>Visual left</span></div><div class="ph" style="aspect-ratio:8/7"><span>Visual right</span></div></div>
 <section class="row"><h2>Section title</h2><div class="r"><p class="lead">Placeholder text. Replace with the project copy once the content is ready.</p></div></section>
@@ -84,4 +92,4 @@ body{margin:0;background:#fff;color:#0f0f0f;font-family:"neue-haas-grotesk-displ
 <div class="block grid2"><div class="ph" style="aspect-ratio:4/5"><span>Visual left</span></div><div class="ph" style="aspect-ratio:4/5"><span>Visual right</span></div></div>
 <div class="block"><div class="ph" style="aspect-ratio:16/9"><span>Full width visual</span></div></div>
 <footer class="foot">Tony Baert project page, work in progress</footer>
-</div><script src="js/vendor/gsap.min.js"></script><script src="js/vendor/SplitText.min.js"></script><script src="js/tony-baert.js?v=4"></script></body></html>
+</div><script src="js/vendor/gsap.min.js"></script><script src="js/vendor/SplitText.min.js"></script><script src="js/vendor/ScrollTrigger.min.js"></script><script src="js/tony-baert.js?v=5"></script></body></html>
