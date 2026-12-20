@@ -274,9 +274,9 @@
   function setY(el, key) { return function () { el.style.setProperty('--y', py[key] + 'cqw'); }; }
   var tlA = gsap.timeline({ repeat: -1, paused: true });
   tlA.to({}, { duration: 1.2 });
-  tlA.to(py, { b: FULL, duration: 3.2, ease: 'power2.inOut', onUpdate: setY(b, 'b') });
+  tlA.to(py, { b: FULL, duration: 3.4, ease: 'power3.out', onUpdate: setY(b, 'b') });
   tlA.to({}, { duration: 1.6 });
-  tlA.to(py, { c: FULL, duration: 3.2, ease: 'power2.inOut', onUpdate: setY(c, 'c') });
+  tlA.to(py, { c: FULL, duration: 3.4, ease: 'power3.out', onUpdate: setY(c, 'c') });
   tlA.to({}, { duration: 1.0 });
   tlA.add(function () { py.b = 0; py.c = 0; b.style.setProperty('--y', '0cqw'); c.style.setProperty('--y', '0cqw'); });
 
@@ -290,10 +290,10 @@
     imgs.forEach(function (im, i) {
       var d = DIR[im.getAttribute('data-from')];
       tlB.fromTo(im, { xPercent: d[0], yPercent: d[1], opacity: 0, scale: 0.94 },
-        { xPercent: 0, yPercent: 0, opacity: 1, scale: 1, duration: 1.5, ease: 'power3.out' }, '>' + (i === 0 ? '' : '-1.2'));
+        { xPercent: 0, yPercent: 0, opacity: 1, scale: 1, duration: 1.8, ease: 'power4.out' }, '>' + (i === 0 ? '' : '-1.2'));
     });
     tlB.to({}, { duration: 2.2 });
-    tlB.to(imgs, { opacity: 0, duration: 0.9, ease: 'power1.inOut' });
+    tlB.to(imgs, { opacity: 0, duration: 1.0, ease: 'power2.out' });
     tlB.to({}, { duration: 0.2 });
   });
   window.__txA = tlA; window.__txB = tlB;
