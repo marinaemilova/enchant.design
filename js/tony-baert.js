@@ -1,38 +1,6 @@
 /* Tony Baert page: the hero screen plays a live, looping mock of the Tony Baert homepage.
    Everything else on the page is static. */
 (function () {
-  // landing page visual: the line illustration gives way to the real photo as you scroll
-  (function () {
-    var box = document.getElementById('lpv');
-    if (!box || !window.gsap || !window.ScrollTrigger) return;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.registerPlugin(ScrollTrigger);
-    if (reduced) { gsap.set(box.querySelector('.photo'), { clipPath: 'inset(0 0 0% 0)' }); gsap.set(box.querySelector('.line'), { opacity: 0.12 }); return; }
-    // smooth scrolling for the page
-    if (window.Lenis && !('ontouchstart' in window)) {
-      var lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-      gsap.ticker.lagSmoothing(0);
-    }
-    var photo = box.querySelector('.photo'), line = box.querySelector('.line');
-    gsap.set(photo, { scale: 1.08 });
-    var tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 70%', end: 'bottom 55%', scrub: 1.4 } });
-    tl.to(photo, { clipPath: 'inset(0 0 0% 0)', scale: 1, ease: 'none', duration: 1 }, 0)
-      .to(line, { opacity: 0.1, ease: 'none', duration: 0.6 }, 0.45);
-    // text rises in once, bottom to top
-    if (window.SplitText) {
-      var lines = SplitText.create(box.querySelector('h3'), { type: 'lines', mask: 'lines' }).lines;
-      var els = [box.querySelector('.tag'), box.querySelector('.cta')];
-      gsap.set(lines, { yPercent: 115 }); gsap.set(els, { opacity: 0, y: 24 });
-      ScrollTrigger.create({ trigger: box, start: 'top 75%', once: true, onEnter: function () {
-        gsap.to(els[0], { opacity: 1, y: 0, duration: 1.1, ease: 'power4.out' });
-        gsap.to(lines, { yPercent: 0, duration: 1.4, ease: 'power4.out', stagger: 0.12, delay: 0.1 });
-        gsap.to(els[1], { opacity: 1, y: 0, duration: 1.2, ease: 'power4.out', delay: 0.45 });
-      } });
-    }
-  })();
-
   // looping gallery: the centre slide is large, neighbours are smaller, and every few seconds
   // everything shifts right to left so the next slide becomes the centre.
   (function () {
@@ -182,6 +150,110 @@
       }, { threshold: 0.15 }).observe(screen);
     } else tl.play();
     window.__tbTl = tl;
+  }
+
+  var done = false, go = function () { if (!done) { done = true; build(); } };
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); setTimeout(go, 2500); } else go();
+})();
+
+/* Landing page visual: a looping mock of the whole landing page scrolling inside a cream screen.
+   The header is live text; the sections below are image slices that are revealed as they arrive. */
+(function () {
+  var screen = document.getElementById('lpscreen');
+  var vp = document.getElementById('lpvp');
+  var mini = document.getElementById('lpmini');
+  if (!screen || !vp || !mini) return;
+
+  function fit() {
+    var w = screen.clientWidth, h = screen.clientHeight;
+    var vw = Math.min(w * 0.8, h * 0.8 * 1.6);
+    vp.style.width = vw + 'px';
+    vp.style.height = vw / 1.6 + 'px';
+    mini.style.transform = 'scale(' + vw / 1440 + ')';
+  }
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(screen); else window.addEventListener('resize', fit);
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !window.gsap || !window.SplitText) { mini.classList.add('live'); return; }
+  gsap.registerPlugin(SplitText);
+
+  var q = function (s) { return mini.querySelector(s); };
+  var qa = function (s) { return gsap.utils.toArray(mini.querySelectorAll(s)); };
+
+  function build() {
+    mini.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
+    mini.classList.add('live');
+    var trk = q('#lp-trk'), cover = q('#lp-cover'), nav = q('#lp-nav'), navbg = q('#lp-navbg');
+    var photo = q('.stage .photo'), line = q('.stage .line');
+    var tag = q('.hd .tag'), cta = q('.hd .cta');
+    var slices = qa('.sl');
+
+    gsap.set(nav, { opacity: 0 });
+    gsap.set(photo, { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08, transformOrigin: '50% 0%' });
+    gsap.set(slices, { opacity: 0, y: 60 });
+    gsap.set([tag, cta], { opacity: 0, y: 30 });
+    gsap.set(cover, { opacity: 1 });
+
+    var split = [];
+    qa('.hd h3 .l1, .hd h3 .l2').forEach(function (el) {
+      split.push(SplitText.create(el, { type: 'lines', mask: 'lines' }));
+    });
+    var lines = split.reduce(function (a, s) { return a.concat(s.lines); }, []);
+    gsap.set(lines, { yPercent: 110 });
+    gsap.set(line, { opacity: 1 });
+
+    var EASE = 'power4.out', MOVE = 'power3.inOut', HOLD = 1.4;
+    var tl = gsap.timeline({ repeat: -1, paused: true });
+
+    // 1. header text rises line by line over the cream
+    tl.to(cover, { opacity: 0, duration: 0.8, ease: 'power2.out' });
+    tl.to(nav, { opacity: 1, duration: 0.8, ease: 'power2.out' }, '<0.2');
+    tl.to(tag, { opacity: 1, y: 0, duration: 1.1, ease: EASE }, '<0.1');
+    tl.to(lines, { yPercent: 0, duration: 1.3, ease: EASE, stagger: 0.14 }, '<0.1');
+    tl.to(cta, { opacity: 1, y: 0, duration: 1.1, ease: EASE }, '>-0.8');
+    tl.to({}, { duration: HOLD });
+
+    // 2. scroll down to the illustration, the real photo is wiped in underneath it
+    tl.addLabel('ill');
+    tl.to(trk, { y: -500, duration: 1.7, ease: MOVE }, 'ill');
+    tl.to(navbg, { opacity: 1, duration: 0.6 }, 'ill+=0.9');
+    tl.to(photo, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 2.6, ease: 'power2.inOut' }, 'ill+=1.4');
+    tl.to(line, { opacity: 0.1, duration: 1.8, ease: 'power2.inOut' }, 'ill+=2.2');
+    tl.to({}, { duration: HOLD + 0.4 });
+
+    // 3. the remaining sections: scroll to each, reveal it as it comes in, hold
+    var stops = [1338, 2138, 2838, 3744, 4532, 5380, 6328, 7272, 8200];
+    var which = [1, 2, 2, 3, 4, 5, 6, 7, 8];
+    var seen = {};
+    stops.forEach(function (y, i) {
+      var k = which[i], lab = 'st' + i;
+      tl.addLabel(lab);
+      tl.to(trk, { y: -y, duration: 1.6, ease: MOVE }, lab);
+      if (!seen[k]) {
+        seen[k] = 1;
+        var s = q('.sl[data-k="' + k + '"]');
+        tl.to(s, { opacity: 1, y: 0, duration: 1.4, ease: EASE }, lab);
+      }
+      tl.to({}, { duration: HOLD });
+    });
+    // 4. back to cream, loop
+    tl.to(cover, { opacity: 1, duration: 1, ease: 'power2.inOut' });
+    tl.set(trk, { y: 0 });
+    tl.set(navbg, { opacity: 0 });
+    tl.set(nav, { opacity: 0 });
+    tl.set(photo, { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 });
+    tl.set(line, { opacity: 1 });
+    tl.set(slices, { opacity: 0, y: 60 });
+    tl.set([tag, cta], { opacity: 0, y: 30 });
+    tl.set(lines, { yPercent: 110 });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) tl.play(); else tl.pause(); });
+      }, { threshold: 0.15 }).observe(screen);
+    } else tl.play();
+    window.__lpTl = tl;
   }
 
   var done = false, go = function () { if (!done) { done = true; build(); } };
