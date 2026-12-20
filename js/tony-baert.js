@@ -1,6 +1,38 @@
 /* Tony Baert page: the hero screen plays a live, looping mock of the Tony Baert homepage.
    Everything else on the page is static. */
 (function () {
+  // landing page visual: the line illustration gives way to the real photo as you scroll
+  (function () {
+    var box = document.getElementById('lpv');
+    if (!box || !window.gsap || !window.ScrollTrigger) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.registerPlugin(ScrollTrigger);
+    if (reduced) { gsap.set(box.querySelector('.photo'), { clipPath: 'inset(0 0 0% 0)' }); gsap.set(box.querySelector('.line'), { opacity: 0.12 }); return; }
+    // smooth scrolling for the page
+    if (window.Lenis && !('ontouchstart' in window)) {
+      var lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+    var photo = box.querySelector('.photo'), line = box.querySelector('.line');
+    gsap.set(photo, { scale: 1.08 });
+    var tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 70%', end: 'bottom 55%', scrub: 1.4 } });
+    tl.to(photo, { clipPath: 'inset(0 0 0% 0)', scale: 1, ease: 'none', duration: 1 }, 0)
+      .to(line, { opacity: 0.1, ease: 'none', duration: 0.6 }, 0.45);
+    // text rises in once, bottom to top
+    if (window.SplitText) {
+      var lines = SplitText.create(box.querySelector('h3'), { type: 'lines', mask: 'lines' }).lines;
+      var els = [box.querySelector('.tag'), box.querySelector('.cta')];
+      gsap.set(lines, { yPercent: 115 }); gsap.set(els, { opacity: 0, y: 24 });
+      ScrollTrigger.create({ trigger: box, start: 'top 75%', once: true, onEnter: function () {
+        gsap.to(els[0], { opacity: 1, y: 0, duration: 1.1, ease: 'power4.out' });
+        gsap.to(lines, { yPercent: 0, duration: 1.4, ease: 'power4.out', stagger: 0.12, delay: 0.1 });
+        gsap.to(els[1], { opacity: 1, y: 0, duration: 1.2, ease: 'power4.out', delay: 0.45 });
+      } });
+    }
+  })();
+
   // looping gallery: the centre slide is large, neighbours are smaller, and every few seconds
   // everything shifts right to left so the next slide becomes the centre.
   (function () {
