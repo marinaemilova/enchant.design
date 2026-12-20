@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><title>Tony Baert | Bringing a Family Legacy into the Digital Space</title><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><meta name="theme-color" content="#ffffff"/>
-<script src="https://use.typekit.net/rss8itf.js"></script><script>try{Typekit.load()}catch(e){}</script><style>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400&display=swap" rel="stylesheet"/><script src="https://use.typekit.net/rss8itf.js"></script><script>try{Typekit.load()}catch(e){}</script><style>
 *{box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
 body{margin:0;background:#fff;color:#0f0f0f;font-family:"neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif}
 .wrap{max-width:1440px;margin:0 auto;padding:0 72px}
 .hero{padding:9rem 0 4rem;text-align:center}
 .hero .over{font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:#55555f;margin:0 0 1.5rem}
-.hero h1{font-size:clamp(3.5rem,9vw,7.5rem);line-height:1;letter-spacing:-.03em;margin:0 0 2.5rem;font-weight:300;text-transform:uppercase}
+.hero h1{font-size:clamp(3.5rem,9vw,7.5rem);line-height:1;letter-spacing:-.03em;margin:0 0 2.5rem;font-weight:300}
 .hero .sub{font-size:clamp(1.4rem,2.6vw,2.3rem);line-height:1.5;font-weight:300;color:#55555f;max-width:42rem;margin:0 auto 2.5rem}
 .tags{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:0;margin:0;list-style:none}
 .tags li{padding:.55rem 1.1rem;border:1px solid rgba(15,15,15,.2);border-radius:6px;font-size:1.2rem;font-weight:300;color:#0f0f0f;text-transform:uppercase}
@@ -24,13 +24,52 @@ body{margin:0;background:#fff;color:#0f0f0f;font-family:"neue-haas-grotesk-displ
 .block{padding:0 0 5rem}
 .foot{padding:3rem 0 4rem;color:#8a8a93;font-size:.9rem;text-align:center}
 @media(max-width:991px){.wrap{padding:0 20px}.row{grid-template-columns:1fr;row-gap:1.5rem;padding:3rem 0}.row h2{font-size:2.5rem}.grid2{grid-template-columns:1fr}.hero{padding:5rem 0 3rem}.lead{font-size:1.2rem}}
-.screen{background:#000;border-radius:20px;overflow:hidden;aspect-ratio:2000/1183;display:flex;justify-content:center}
-.screen .vwrap{height:100%;aspect-ratio:16/10;max-width:100%}
-.screen video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:991px){.screen{aspect-ratio:16/10}}
+.screen{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:2000/1183}
+.vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:0;height:0;overflow:hidden;border-radius:6px;background:#fffaf4}
+.mini{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;font-family:"Outfit","Helvetica Neue",Arial,sans-serif;color:#3a0b0b}
+.mini .serif{font-family:"Instrument Serif","Times New Roman",serif;font-weight:400}
+.mini .L{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden}
+.mini:not(.live) .L:not(.m-hero){display:none}
+.m-hero{background-size:cover;background-position:center;color:#fff}
+.m-hero .hc{position:absolute;left:0;right:0;top:268px;text-align:center}
+.m-hero h2{margin:0;font-size:96px;line-height:.98;letter-spacing:-.025em}
+.m-p{margin:26px auto 0;font-size:19px;line-height:1.38;max-width:690px;font-weight:300}
+.m-p.dark{margin:30px 0 0;max-width:620px;font-size:20px;color:#3a0b0b}
+.m-btns{margin-top:40px;display:flex;gap:8px;justify-content:center}
+.m-btn{height:60px;padding:0 33px;border-radius:30px;background:#e55640;color:#fff;display:inline-flex;align-items:center;font-size:24px}
+.m-btn.round{width:60px;padding:0;justify-content:center;font-family:Arial,sans-serif}
+.m-sec2{background:#fffaf4;box-shadow:0 -40px 90px rgba(0,0,0,.25)}
+.s2t{position:absolute;left:80px;top:290px}
+.s2t h3{margin:0;font-size:64px;line-height:1;color:#5a0a0a}.s2t h3 em{color:#e55640}
+.s2i{position:absolute;left:811px;top:80px;width:550px;height:673px;overflow:hidden}
+.s2i img{width:100%;height:100%;object-fit:cover;display:block}
+.m-svc{background:#0f0f0f;box-shadow:-40px 0 90px rgba(0,0,0,.35)}
+.m-svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-svc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+.m-svc .cap{position:absolute;left:100px;bottom:130px;z-index:2;color:#fff;width:760px}
+.m-svc h3{margin:0;font-size:84px;line-height:1}.m-svc .m-p{margin:22px 0 0;font-size:20px;max-width:730px;font-weight:400}
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}
+.m-quote{background:#fffaf4}
+.qbrush{position:absolute;inset:0;background-size:cover;opacity:.7}
+.qp{position:absolute;left:80px;top:300px;width:219px;height:300px;object-fit:cover;object-position:50% 25%}
+.qt{position:absolute;left:442px;top:290px;width:880px}
+.qt blockquote{margin:0;font-size:60px;line-height:1.06;letter-spacing:-.015em;color:#5a0a0a}.qt blockquote em{color:#e55640}
+.qt .by{margin:40px 0 0 6px;font-size:18px}
+.qa{position:absolute;left:173px;top:520px;width:269px;height:120px}.qa img{width:100%;height:100%;display:block}
+.m-cover{position:absolute;inset:0;background:#000;z-index:50;opacity:1;pointer-events:none}
+.mini:not(.live) .m-cover{opacity:0}
 </style></head><body><div class="wrap">
-<header class="hero"><h1 data-split>Tony Baert</h1><p class="sub" data-split>Bringing a Family Legacy into the Digital Space</p><ul class="tags"><li>Web Design</li><li>Design System</li></ul></header>
-<div class="block"><div class="screen"><div class="vwrap"><video id="hv" muted loop playsinline preload="metadata" poster="assets/tony-baert/homepage-scroll-poster-v1.webp"><source src="assets/tony-baert/homepage-scroll-v2.webm" type="video/webm"/><source src="assets/tony-baert/homepage-scroll-v2.mp4" type="video/mp4"/></video></div></div></div><section class="row"><h2>Project Overview</h2><div class="r"><p class="lead">Tony Baert is a family-run Belgian business with a history dating back to 1902, built around a passion for paint, interiors and craftsmanship. Today, the company offers a wide range of interior solutions, including decorative painting techniques, wall finishes, window treatments, sun protection, complete interior projects and exclusive accessories.</p><p class="lead">The project was delivered in collaboration with <a class="tl" href="https://www.boil.agency/" target="_blank" rel="noopener noreferrer">Boil</a>, a Belgian design agency, whose client was Tony Baert. I had the opportunity to support Boil on several projects for their clients, contributing my design expertise to bring their creative vision to life.</p><p class="lead">The goal was to give Tony Baert a fresh, modern brand presence and redesign its website to better communicate the breadth of its services, showcase its expertise and bring its showroom experience online.</p><div class="meta"><div><span>Client</span><span>Tony Baert</span></div><div><span>Year</span><span>Year</span></div><div><span>Industry</span><span>Industry</span></div><div class="last"><a href="#">View Website</a></div></div></div></section>
+<header class="hero"><h1>Tony Baert</h1><p class="sub">Bringing a Family Legacy into the Digital Space</p><ul class="tags"><li>Web Design</li><li>Design System</li></ul></header>
+<div class="block"><div class="screen" id="screen"><div class="vp" id="vp"><div class="mini" id="mini" aria-hidden="true">
+<div class="L m-hero" id="m-hero" style="background-image:url(assets/tony-baert/m-hero-v1.webp)"><div class="hc"><h2 class="serif"><span class="l1">Voelbaar vakmanschap.</span><br><em class="l2">Van idee tot realisatie.</em></h2><p class="m-p">Jouw interieur, tot in de puntjes afgewerkt. Artoni vertaalt je ideeën naar een verfijnd geheel. Persoonlijk begeleid, met precisie en vertrouwen.</p><div class="m-btns"><span class="m-btn serif"><em>Vertel ons jouw idee</em></span><span class="m-btn round">↗</span></div></div></div>
+<div class="L m-sec2" id="m-sec2"><div class="s2t"><h3 class="serif">Jouw hands-on<br><em>interieurpartner</em></h3><p class="m-p dark">Bij Artoni luisteren we eerst. Naar hoe jij wil leven, welk gevoel je wil creëren en wat jouw ruimte nodig heeft. Pas dan gaan we aan de slag. Van kleur tot afwerking. Van gordijn tot textuur. Van creatief concept tot elk klein detail.</p></div><div class="s2i"><img src="assets/tony-baert/m-partner-v1.webp" alt=""/></div><i class="dim"></i></div>
+<div class="L m-svc" data-i="0"><img src="assets/tony-baert/m-svc1-v1.webp" alt=""/><div class="cap"><h3 class="serif">Interieuradvies</h3><p class="m-p">Elk project start met een grondig kleur- en interieuradvies op maat. We zoeken de perfecte balans tussen warme en koude tinten, materialen en licht, zodat het resultaat tijdloos aanvoelt.</p></div><i class="dim"></i></div>
+<div class="L m-svc" data-i="1"><img src="assets/tony-baert/m-svc2-v1.webp" alt=""/><div class="cap"><h3 class="serif">Schilderwerken</h3></div><i class="dim"></i></div>
+<div class="L m-svc" data-i="2"><img src="assets/tony-baert/m-svc3-v1.webp" alt=""/><div class="cap"><h3 class="serif">Texturen</h3></div><i class="dim"></i></div>
+<div class="L m-svc" data-i="3"><img src="assets/tony-baert/m-svc4-v1.webp" alt=""/><div class="cap"><h3 class="serif">Raamdecoratie</h3></div><i class="dim"></i></div>
+<div class="L m-quote" id="m-quote"><div class="qbrush" style="background-image:url(assets/tony-baert/m-brush-v1.webp)"></div><img class="qp" src="assets/tony-baert/m-portrait-v1.webp" alt=""/><div class="qt"><blockquote class="serif">Een interieur is meer dan een verzameling materialen. Het is de omgeving waarin jij leeft, ontspant en thuiskomt. Wij zorgen dat elke ruimte in jouw woning <em>ook juist voelt.</em></blockquote><p class="by">Geert Baert, <b>Artoni</b></p></div><div class="qa" id="m-arrow"><img src="assets/tony-baert/m-arrow-v1.svg" alt=""/></div></div>
+<div class="m-cover" id="m-cover"></div>
+</div></div></div></div><section class="row"><h2>Project Overview</h2><div class="r"><p class="lead">Tony Baert is a family-run Belgian business with a history dating back to 1902, built around a passion for paint, interiors and craftsmanship. Today, the company offers a wide range of interior solutions, including decorative painting techniques, wall finishes, window treatments, sun protection, complete interior projects and exclusive accessories.</p><p class="lead">The project was delivered in collaboration with <a class="tl" href="https://www.boil.agency/" target="_blank" rel="noopener noreferrer">Boil</a>, a Belgian design agency, whose client was Tony Baert. I had the opportunity to support Boil on several projects for their clients, contributing my design expertise to bring their creative vision to life.</p><p class="lead">The goal was to give Tony Baert a fresh, modern brand presence and redesign its website to better communicate the breadth of its services, showcase its expertise and bring its showroom experience online.</p><div class="meta"><div><span>Client</span><span>Tony Baert</span></div><div><span>Year</span><span>Year</span></div><div><span>Industry</span><span>Industry</span></div><div class="last"><a href="#">View Website</a></div></div></div></section>
 
 <section class="row"><h2>My Role &amp; Contribution</h2><div class="r"><p class="lead">I was responsible for designing a modern, informative and user-friendly website that reflects the brand's heritage while presenting its services in a contemporary way.</p><p class="lead">A key focus was showcasing the physical showroom in Hamme as the heart of the customer experience — a place where visitors can explore materials, textures, finishes and interior solutions in person.</p><p class="lead">The main objective of the new website was to turn online visitors into showroom visitors by making the space more appealing, communicating its value and encouraging potential customers to book an appointment.</p><p class="lead">The result is a digital experience designed to connect the brand's long-standing craftsmanship with a more modern customer journey.</p></div></section>
 <div class="block"><div class="ph" style="aspect-ratio:16/9"><span>Full width visual</span></div></div>
@@ -42,4 +81,4 @@ body{margin:0;background:#fff;color:#0f0f0f;font-family:"neue-haas-grotesk-displ
 <div class="block grid2"><div class="ph" style="aspect-ratio:4/5"><span>Visual left</span></div><div class="ph" style="aspect-ratio:4/5"><span>Visual right</span></div></div>
 <div class="block"><div class="ph" style="aspect-ratio:16/9"><span>Full width visual</span></div></div>
 <footer class="foot">Tony Baert project page, work in progress</footer>
-</div><script src="js/vendor/gsap.min.js"></script><script src="js/vendor/SplitText.min.js"></script><script src="js/tony-baert.js?v=2"></script></body></html>
+</div><script src="js/vendor/gsap.min.js"></script><script src="js/vendor/SplitText.min.js"></script><script src="js/tony-baert.js?v=3"></script></body></html>
