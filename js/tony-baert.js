@@ -1,20 +1,44 @@
 /* Tony Baert page: the hero screen plays a live, looping mock of the Tony Baert homepage.
    Everything else on the page is static. */
 (function () {
-  // pinned horizontal gallery: vertical scroll slides the section visuals right to left
+  // looping gallery: the centre slide is large, neighbours are smaller, and every few seconds
+  // everything shifts right to left so the next slide becomes the centre.
   (function () {
-    var gal = document.getElementById('gal'), track = document.getElementById('gal-track');
-    if (!gal || !window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    var mm = gsap.matchMedia();
-    mm.add('(min-width: 992px) and (prefers-reduced-motion: no-preference)', function () {
-      var dist = function () { return track.scrollWidth - window.innerWidth; };
-      gsap.to(track, {
-        x: function () { return -dist(); }, ease: 'none',
-        scrollTrigger: { trigger: gal, start: 'top top', end: function () { return '+=' + dist() * 1.1; }, pin: '.gal-pin', scrub: 1.2, invalidateOnRefresh: true }
+    var stage = document.getElementById('gal-stage');
+    if (!stage) return;
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.gal-slide'));
+    var n = slides.length, state = { pos: 0 };
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function layout() {
+      var sw = slides[0].offsetWidth, step = sw * 0.96;
+      slides.forEach(function (s, i) {
+        var d = ((i - state.pos) % n + n) % n; if (d > n / 2) d -= n;
+        var a = Math.min(Math.abs(d), 1);
+        var scale = 1 - 0.2 * a;
+        var x = Math.sign(d) * (Math.min(Math.abs(d), 1) * step + Math.max(Math.abs(d) - 1, 0) * step * 0.6);
+        var op = Math.abs(d) <= 1.5 ? 1 : Math.max(0, 1 - (Math.abs(d) - 1.5) * 2);
+        s.style.transform = 'translateX(' + x + 'px) scale(' + scale + ')';
+        s.style.opacity = op;
+        s.style.zIndex = 10 - Math.round(Math.abs(d) * 2);
       });
-    });
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    if (reduced || !window.gsap) return;
+    var cur, visible = false;
+    function next() {
+      state.pos = state.pos % n;
+      cur = gsap.timeline({ onComplete: next, paused: !visible });
+      cur.to(state, { pos: '+=1', duration: 1.5, ease: 'power3.inOut', onUpdate: layout }).to({}, { duration: 2.3 });
+    }
+    next();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { visible = e.isIntersecting; if (visible) cur.play(); else cur.pause(); });
+      }, { threshold: 0.2 }).observe(stage);
+    } else { visible = true; cur.play(); }
   })();
+
   var screen = document.getElementById('screen');
   var vp = document.getElementById('vp');
   var mini = document.getElementById('mini');
